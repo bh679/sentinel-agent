@@ -1,0 +1,9 @@
+{
+  "last_run": null,
+  "quiet_streak": 0,
+  "backoff_hours": 6,
+  "snapshot": {
+    "sessions": {},
+    "projects": {}
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "project": "Claude Management Dashboard",
+    "repo": "bh679/Claude-Management-Dashboard",
+    "local_path": "~/Projects/Claude-Management-Dashboard",
+    "agents": ["ClaudeMUA"]
+  },
+  {
+    "project": "Claude Max Usage Analytics",
+    "repo": "bh679/Claude-Max-Usage-Analytics",
+    "local_path": "~/Projects/Claude-Management-Dashboard/Claude-Max-Usage-Analytics",
+    "agents": ["ClaudeMUA"]
+  },
+  {
+    "project": "Chess",
+    "repo": "bh679/chess-project",
+    "local_path": "~/Projects/Chess",
+    "agents": []
+  },
+  {
+    "project": "House Sitting Agent",
+    "repo": "bh679/house-sitting-agent",
+    "local_path": "~/Projects/House Sitting Application Agent",
+    "agents": []
+  },
+  {
+    "project": "Weekly Blog",
+    "repo": "bh679/weekly-blog",
+    "local_path": "~/Projects/weekly-blog",
+    "agents": ["weekly-blog"]
+  },
+  {
+    "project": "EPA Ideas",
+    "repo": "bh679/ideas",
+    "local_path": "~/Projects/Ideas",
+    "agents": ["EPA-Ideas"]
+  },
+  {
+    "project": "COO",
+    "repo": "bh679/coo-agent",
+    "local_path": "~/Projects/COO",
+    "agents": ["COO"]
+  }
+]

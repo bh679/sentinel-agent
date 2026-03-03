@@ -1,0 +1,47 @@
+name: The Sentinel
+
+on:
+  schedule:
+    # Every 6 hours — adaptive backoff handled in CLAUDE.md skip guard
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    # On-demand trigger from Claude Management Dashboard
+    inputs:
+      force_run:
+        description: 'Bypass adaptive backoff and force a full report'
+        required: false
+        default: 'true'
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x .github/scripts/fetch-data.sh
+          .github/scripts/fetch-data.sh
+
+      - name: Run Sentinel
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FORCE_RUN: ${{ github.event.inputs.force_run || 'false' }}
+        run: |
+          # Pass force_run flag via environment so CLAUDE.md skip guard can check it
+          if [ "$FORCE_RUN" = "true" ]; then
+            echo "SENTINEL_FORCE_RUN=true" >> "$GITHUB_ENV"
+          fi
+
+          claude --print --dangerously-skip-permissions \
+            "Read CLAUDE.md and guidelines.md. Then read /tmp/sentinel-sessions.json and /tmp/sentinel-github.json. Produce the sentinel report following the instructions in CLAUDE.md. FORCE_RUN=${FORCE_RUN}"
